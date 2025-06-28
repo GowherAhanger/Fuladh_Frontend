@@ -1,0 +1,32 @@
+<mat-toolbar class="navbar">
+  <!-- Angular Logo + Fuladh with Gravel Icon -->
+  <div class="brand">
+    <mat-icon class="logo-icon">angular</mat-icon>
+    <span class="brand-name"><strong><em>Fuladh</em></strong></span>
+    <!-- Gravel Icon (using construction icon as an alternative) -->
+    <mat-icon class="gravel-icon">construction</mat-icon>
+  </div>
+
+  <!-- Navigation with icons -->
+  <nav class="nav-links">
+    <a routerLink="/home" routerLinkActive="active">
+      <mat-icon>home</mat-icon> Home
+    </a>
+    <a routerLink="/about" routerLinkActive="active">
+      <mat-icon>info</mat-icon> About
+    </a>
+    <a routerLink="/products" routerLinkActive="active">
+      <mat-icon>storefront</mat-icon> Products
+    </a>
+    
+
+    <a routerLink="/contact" routerLinkActive="active">
+      <mat-icon>mail</mat-icon> Contact
+    </a>
+  </nav>
+
+  <!-- Search Icon -->
+  <button mat-icon-button aria-label="Search">
+    <mat-icon>search</mat-icon>
+  </button>
+</mat-toolbar>

@@ -1,0 +1,27 @@
+.cart-container {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    flex-wrap: wrap;
+  }
+  
+  .cart-table {
+    flex: 2;
+    min-width: 600px;
+  }
+  
+  .summary-card {
+    flex: 1;
+    padding: 16px;
+  }
+  
+  .quantity-field {
+    width: 60px;
+  }
+  
+  .cart-buttons {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+  }
+  

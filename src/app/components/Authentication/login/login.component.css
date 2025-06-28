@@ -1,0 +1,33 @@
+.login-container {
+  width: 350px;
+  padding: 40px;
+  margin: 80px auto;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+h2 {
+  color: teal;
+  margin-bottom: 25px;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.login-btn {
+  background-color: #00bcd4;
+  color: white;
+  border-radius: 999px;
+  width: 100%;
+  padding: 10px;
+  text-transform: none;
+  font-weight: bold;
+}
+
+.login-btn:hover {
+  background-color: #00acc1;
+}

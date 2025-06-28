@@ -1,0 +1,22 @@
+<p>product works!</p>
+
+<div class="container">
+  <h2 class="text-center">Products</h2>
+
+  <div class="product-grid">
+    <div *ngFor="let product of Products" class="product-card">
+      <img [src]="getImageUrl(product.imageUrl)" alt="Img?" class="product-image" style="height: 200px;width:220px;"/>
+
+      <h3>{{ product.name }}</h3>
+      <p>{{ product.discription }}</p>
+      <p><strong>Price:</strong> ${{ product.price }}</p>
+       <mat-card-actions>
+        <button mat-raised-button color="primary" (click)="addToCart(product)">
+          Add to Cart
+        </button>
+      </mat-card-actions>
+
+    </div>
+  </div>
+</div>
+

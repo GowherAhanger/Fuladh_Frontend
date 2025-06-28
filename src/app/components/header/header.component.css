@@ -1,0 +1,61 @@
+.navbar {
+    background-color: #eaf8f9;
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    flex-wrap: wrap;
+    justify-content: space-between; /* Keeps Fuladh on the left and centers nav links */
+  }
+  
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px; /* More space between logo and gravel icon */
+    font-size: 20px;
+    color: #0d1b2a;
+  }
+  
+  .logo-icon {
+    color: #dd0031; /* Angular red */
+  }
+  
+  .gravel-icon {
+    font-size: 30px; /* Adjust size for the gravel icon */
+    color: #0d1b2a; /* Match the text color */
+  }
+  
+  .nav-links {
+    display: flex;
+    gap: 30px; /* Increased space between nav links */
+    align-items: center;
+    justify-content: center; /* Center the nav links */
+    flex-grow: 1; /* Allows nav links to take the remaining space */
+  }
+  
+  .nav-links a {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    font-size: 16px;
+    transition: color 0.3s ease;
+  }
+  
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: #1a9cb0;
+  }
+  
+  button[mat-icon-button] {
+    margin-left: 20px;
+    color: #333;
+    transition: color 0.3s ease;
+  }
+  
+  button[mat-icon-button]:hover {
+    color: #1a9cb0;
+  }
+  

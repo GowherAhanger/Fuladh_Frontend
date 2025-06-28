@@ -1,0 +1,17 @@
+<p>user works!</p>
+<div *ngIf="users.length; else noUsers" class="user-list">
+    <mat-card *ngFor="let user of users" class="user-card">
+      <mat-card-header>
+        <mat-card-title class="user-title">{{ user.emailId }}</mat-card-title>
+        <mat-card-subtitle class="user-subtitle">{{ user.firstName }} {{ user.lastName }}</mat-card-subtitle>
+      </mat-card-header>
+    </mat-card>
+  </div>
+  
+  <ng-template #noUsers>
+    <mat-card class="no-users-card">
+      <mat-card-title>No users found!</mat-card-title>
+    </mat-card>
+  </ng-template>
+  
+  

@@ -1,12 +1,23 @@
-import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-
+import { Component, signal } from '@angular/core';
+import { RouterLink, RouterOutlet } from '@angular/router';
+import { AppService } from './app.service';
+import { CommonModule, NgFor, NgIf } from '@angular/common';
+import { HttpClient, HttpClientModule, provideHttpClient } from '@angular/common/http';
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet,CommonModule],
+  providers:[], 
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
 export class AppComponent {
+  
+  constructor(private appservice: AppService) { }
+
   title = 'Fuladh';
+  users: any[] = [];
+
+  ngOnInit(){
+    this.appservice.getUsers().subscribe((data)=>this.users=data);
+  }
 }

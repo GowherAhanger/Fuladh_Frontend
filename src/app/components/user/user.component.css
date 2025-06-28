@@ -1,0 +1,63 @@
+/* Container for the table */
+.user-table-container {
+    padding: 20px;
+    overflow-x: auto;
+    background-color: #fafafa;
+  }
+  
+  /* Material table styling */
+  .user-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  
+  .mat-header-cell {
+    background-color: #3f51b5;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    padding: 12px;
+    font-size: 1.1em;
+  }
+  
+  .mat-cell {
+    text-align: center;
+    padding: 12px;
+    color: #555;
+    border-top: 1px solid #f0f0f0;
+  }
+  
+  /* Row hover effect */
+  .mat-row:hover {
+    background-color: #f5f5f5;
+  }
+  
+  /* Table border styles */
+  .mat-header-row {
+    border-bottom: 2px solid #3f51b5;
+  }
+  
+  .mat-row {
+    border-bottom: 1px solid #f0f0f0;
+  }
+  
+  /* Styling the no users found card */
+  .no-users-card {
+    text-align: center;
+    padding: 20px;
+    background-color: #f1f1f1;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+  }
+  
+  .no-users-card mat-card-title {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #e57373;
+  }
+  
+  

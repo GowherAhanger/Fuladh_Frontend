@@ -1,0 +1,19 @@
+.container {
+    padding: 20px;
+  }
+  
+  .product-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  
+  .product-card {
+    border: 1px solid #ccc;
+    padding: 16px;
+    width: 220px;
+    border-radius: 8px;
+    box-shadow: 1px 1px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  
