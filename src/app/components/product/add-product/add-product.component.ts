@@ -8,15 +8,19 @@ import { MatButtonModule } from '@angular/material/button';
 import { ProductService } from '../../../services/product.service';
 import { CategoryService } from '../../../services/category.service';
 import { Category } from '../../../models/category';
+import { MatIconModule } from "@angular/material/icon";
+import { Router } from '@angular/router';
+import { A11yModule } from "@angular/cdk/a11y";  // This import is important!
+
 
 @Component({
   selector: 'app-add-product',
-  imports: [ CommonModule,
+  imports: [CommonModule,
     ReactiveFormsModule,
     MatFormFieldModule,
     MatInputModule,
     MatSelectModule,
-    MatButtonModule],
+    MatButtonModule, A11yModule],
   templateUrl: './add-product.component.html',
   styleUrl: './add-product.component.css'
 })
@@ -26,7 +30,11 @@ export class AddProductComponent {
   
     categories :Category[] = [];
   
-    constructor(private fb: FormBuilder, private productService:ProductService,private categoryService:CategoryService) {
+  
+    constructor(private fb: FormBuilder,
+       private productService:ProductService,
+      private categoryService:CategoryService, 
+       private router: Router) {
        this.productForm = this.fb.group({
         name: ['', Validators.required],
         description: ['', Validators.required],
@@ -76,7 +84,13 @@ export class AddProductComponent {
     //   }
     // }
     
-    onSubmit(): void {
+    // Add the goToMoreDetails method here
+  goToMoreDetails(id: number): void {
+    debugger;
+    this.router.navigate(['/moreDetails'], { queryParams: {id} });
+  }
+
+  onSubmit(): void {
       debugger;
     if (this.productForm.invalid) {
       return;
@@ -90,12 +104,16 @@ export class AddProductComponent {
     if (this.selectedImage) {
     formData.append('image', this.selectedImage, this.selectedImage.name);
   }
-
+    
     this.productService.addProduct(formData).subscribe({
+      
       next: (res) => {
         console.log('Product added successfully', res);
+        debugger;
+        console.log(res);
         alert('Product added!');
-        this.productForm.reset();
+        //this.productForm.reset();
+        this.goToMoreDetails(res.id);
       },
       error: (err) => {
         console.error('Error adding product', err);

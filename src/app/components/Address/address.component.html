@@ -1,0 +1,78 @@
+
+<div class="container">
+  <!-- Show address -->
+  <mat-card *ngIf="address && !showForm; else noAddress">
+    <mat-card-title>Your Address</mat-card-title>
+    <mat-card-content>
+      <p>{{ address.addressLine1 }}</p>
+      <p *ngIf="address.addressLine2">{{ address.addressLine2 }}</p>
+      <p>{{ address.city }}, {{ address.state }} - {{ address.pinCode }}</p>
+      <p>{{ address.email }}</p>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-raised-button color="primary" (click)="confirmOrder()">Confirm Order</button>
+      <button mat-button (click)="toggleForm()">Edit Address</button>
+    </mat-card-actions>
+  </mat-card>
+
+  <!-- No address available -->
+  <ng-template #noAddress>
+    <mat-card *ngIf="!showForm">
+      <mat-card-content>
+        <p>No address available.</p>
+        <button mat-raised-button color="accent" (click)="toggleForm()">Add New Address</button>
+      </mat-card-content>
+    </mat-card>
+  </ng-template>
+
+  <!-- Address form -->
+  <mat-card *ngIf="showForm">
+    <mat-card-title>{{ address ? 'Edit Address' : 'Add Address' }}</mat-card-title>
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="submit()" class="form-layout">
+        <mat-form-field appearance="fill">
+          <mat-label>Address Line 1</mat-label>
+          <input matInput formControlName="addressLine1" />
+          <mat-error *ngIf="form.controls['addressLine1'].hasError('required')">
+            Address Line 1 is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Address Line 2</mat-label>
+          <input matInput formControlName="addressLine2" />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>City</mat-label>
+          <input matInput formControlName="city" />
+          <mat-error *ngIf="form.controls['city'].hasError('required')">City is required</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>State</mat-label>
+          <input matInput formControlName="state" />
+          <mat-error *ngIf="form.controls['state'].hasError('required')">State is required</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Pin Code</mat-label>
+          <input matInput formControlName="pinCode" />
+          <mat-error *ngIf="form.controls['pinCode'].hasError('required')">Pin Code is required</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email" />
+          <mat-error *ngIf="form.controls['email'].hasError('required')">Email is required</mat-error>
+          <mat-error *ngIf="form.controls['email'].hasError('email')">Invalid email format</mat-error>
+        </mat-form-field>
+
+        <div class="form-actions">
+          <button mat-button type="button" (click)="toggleForm()">Cancel</button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">Save</button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

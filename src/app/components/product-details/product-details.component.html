@@ -1,0 +1,67 @@
+
+
+<!-- Loading State -->
+<div *ngIf="isLoading" class="loading-container">
+  <mat-spinner diameter="50"></mat-spinner>
+  <p>Loading product details...</p>
+</div>
+
+<!-- Content State -->
+<div *ngIf="!isLoading && product" class="product-details-container">
+  <!-- Left side (Image) -->
+  <div class="product-image">
+    <img [src]="getImageUrl(product.product?.imageUrl)" [alt]="product.product?.name" />
+    <div class="action-buttons">
+      <button mat-raised-button color="primary" class="buy-now">BUY NOW</button>
+     <button mat-raised-button  color="accent" class="add-to-cart"
+(click)="addToCart(product.product!)">
+  ADD TO CART
+</button>
+
+
+    </div>
+  </div>
+
+  <!-- Right side (Details) -->
+  <div class="product-info">
+    <h2 class="product-title">{{ product.product?.name }}</h2>
+    <p class="product-brand">{{ product.brand }}</p>
+    <p class="product-description">{{ product.longDescription }}</p>
+
+    <div class="product-price">
+      <span class="price">₹{{ product.product?.price }}</span>
+      <span class="discount">Special Price</span>
+    </div>
+
+    <div class="offers">
+      <h4>Available offers</h4>
+      <ul>
+        <li>Combo Offer: Buy 2 items save ₹20; Buy 3 or more save ₹40</li>
+        <li>5% Cashback on Flipkart Axis Bank Credit Card</li>
+        <li>5% Cashback on Axis Bank Debit Card</li>
+      </ul>
+    </div>
+
+    <div class="delivery">
+      <h4>Delivery</h4>
+      <p>Enter your pincode to check delivery options</p>
+      <input type="text" placeholder="Enter Pincode" class="pincode-input" />
+    </div>
+
+    <div class="product-details-section">
+      <h4>Product Details</h4>
+      <p>Size: {{ product.size }}</p>
+      <p>Color: {{ product.color }}</p>
+      <p>Manufactured: {{ product.mfdDate | date:'mediumDate' }}</p>
+      <p>Expires: {{ product.expDate | date:'mediumDate' }}</p>
+      <p>Category: {{ product.product?.category?.name }}</p>
+    </div>
+  </div>
+</div>
+
+<!-- Error State -->
+<div *ngIf="error && !isLoading" class="error-container">
+  <p>{{ error }}</p>
+  <!-- <button mat-button color="primary" (click)="loadProductDetails()">Retry</button> -->
+</div>
+

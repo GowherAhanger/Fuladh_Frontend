@@ -1,12 +1,23 @@
+import { Product } from './product';
+
+
+
 
 export class CartItem {
-  id: number = 0;
-  quantity: number;
-  totalPrice: number;
+  id!:number;
+  productId!: number;
+  productName!: string;
+  price!: number;
+  quantity!: number;
+  name: any;
+  imageUrl!:string;
+   product?: Product;
 
-  constructor(quantity: number, totalPrice: number) {
+  constructor(quantity: number, price: number,imageUrl:string) {
     this.quantity = quantity;
-    this.totalPrice = totalPrice;
+    this.price = price;
+    this.imageUrl=imageUrl;
+   
   }
 }
 

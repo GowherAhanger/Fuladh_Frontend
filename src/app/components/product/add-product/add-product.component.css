@@ -19,4 +19,64 @@
     color: #0077cc;
   }
   
-  
+  .button-row {
+  display: flex;
+  gap: 16px; /* space between buttons */
+  margin-top: 20px;
+}
+
+.custom-btn {
+  color: white !important;
+  border-radius: 30px;       /* pill shape */
+  padding: 10px 22px;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 180px;
+  text-transform: none;      /* keep case */
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+/* Icon inside button */
+.custom-btn .btn-icon {
+  border: 2px solid white;
+  border-radius: 50%;
+  padding: 4px 10px;
+  font-size: 18px;
+  line-height: 1;
+  transition: all 0.3s ease;
+}
+
+/* ----------------- Add Product Styling ----------------- */
+.add-product-btn {
+  background-color: #1a9cb0 !important;   /* teal blue */
+}
+
+.add-product-btn:hover {
+  background-color: #148291 !important;   /* darker teal */
+  transform: translateY(-2px);
+}
+
+.add-product-btn:hover .btn-icon {
+  background-color: white;
+  color: #1a9cb0;
+}
+
+/* ----------------- More Details Styling ----------------- */
+.more-details-btn {
+  background-color: #e91e63 !important;   /* pink/red */
+}
+
+.more-details-btn:hover {
+  background-color: #c2185b !important;   /* darker pink */
+  transform: translateY(-2px);
+}
+
+.more-details-btn:hover .btn-icon {
+  background-color: white;
+  color: #e91e63;
+}

@@ -1,0 +1,22 @@
+.container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 16px;
+}
+
+mat-card {
+  margin-bottom: 24px;
+}
+
+.form-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+}

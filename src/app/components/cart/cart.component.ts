@@ -1,103 +1,139 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, FormArray, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, FormGroup, FormArray, ReactiveFormsModule, AbstractControl } from '@angular/forms';
-import { MatCardModule } from '@angular/material/card';
-import { MatTableModule } from '@angular/material/table';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
-
-
 import { CartService } from '../../services/cart.service';
+import { Cart } from '../../models/cart';
 import { CartItem } from '../../models/cart-item';
+import { MatTableModule } from '@angular/material/table';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
   selector: 'app-cart',
   standalone: true,
-  templateUrl: './cart.component.html',
-  styleUrls: ['./cart.component.css'],
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    MatCardModule,
     MatTableModule,
-    MatFormFieldModule,
     MatInputModule,
+    MatButtonModule,
     MatIconModule,
-    MatButtonModule
-  ]
+    MatCardModule
+  ],
+  templateUrl: './cart.component.html',
+  styleUrls: ['./cart.component.css']
 })
-export class CartComponent implements OnInit {
-  @Input() visible = true;
+  export class CartComponent implements OnInit {
+getCartTotal(): number {
+  return this.cartItem.controls.reduce((acc, row) => {
+    const price = row.get('price')?.value || 0;
+    const quantity = row.get('quantity')?.value || 0;
+    return acc + price * quantity;
+  }, 0);
+}
+
+placeOrder() {
+  // Add your order placement logic here
+  console.log("Order placed!");
+}
+
   cartForm: FormGroup;
-  shipping = 45;
-  cartId = 1;  // You can make this dynamic if needed
-  cartItems: CartItem[] = [];
-  items: any;
+  cartItemList: CartItem[] = [];
+
+  displayedColumns: string[] = ['remove', 'product', 'price', 'quantity', 'subtotal'];
 
   constructor(private fb: FormBuilder, private cartService: CartService) {
     this.cartForm = this.fb.group({
-      items: this.fb.array([])  // Initialize as an empty array
+      items: this.fb.array([])
     });
   }
 
   ngOnInit(): void {
-    this.loadCartItems();
+  const userId = 1; // Replace with dynamic userId
+    this.getCartItems(userId);
+  // this.cartService.getCartItems(userId).subscribe({
+  //   next: (items) => {
+  //     this.cartItemList = items;
+  //     const formGroups = items.map(item =>
+  //       this.fb.group({
+  //          id: [item.id],
+  //         productId: [item.productId],
+  //         name: [item.productName],
+  //         price: [item.price],
+  //         quantity: [item.quantity],
+  //         // image: [item.product.image]
+  //       })
+  //     );
+  //     const formArray = this.fb.array(formGroups);
+  //     this.cartForm.setControl('items', formArray);
+  //   },
+  //   error: (err) => {
+  //     console.error('Failed to load cart items:', err);
+  //   }
+  // });
+}
+
+getCartItems(userId: number){
+  this.cartService.getCartItems(userId).subscribe({
+    next: (items) => {
+      this.cartItemList = items;
+      const formGroups = items.map(item =>
+        this.fb.group({
+           id: [item.id],
+          productId: [item.productId],
+          name: [item.productName],
+          price: [item.price],
+          quantity: [item.quantity],
+           imageUrl: [item.product?.imageUrl || item.imageUrl || '']
+          
+           
+        
+        })
+      );
+      const formArray = this.fb.array(formGroups);
+      this.cartForm.setControl('items', formArray);
+    },
+    error: (err) => {
+      console.error('Failed to load cart items:', err);
+    }
+  });
+}
+
+
+  get cartItem(): FormArray {
+    console.log(this.cartForm.get('items') as FormArray);
+    return this.cartForm.get('items') as FormArray;
   }
 
-  // Method to load cart items from the backend
-  loadCartItems(): void {
-    this.cartService.getCartItems().subscribe(
-      (items) => {
-        this.cartItems = items;
-        this.populateCartForm(items);  // Populate the form with the fetched items
-      },
-      (error) => {
-        console.error('Error fetching cart items', error);
-      }
-    );
+  getSubtotal(index: number): number {
+    const item = this.cartItem.at(index).value;
+    
+    return item.price * item.quantity;
   }
 
-  // Populate the cart form with the fetched items
-  populateCartForm(items: CartItem[]): void {
-    const itemsArray = items.map(item =>
-      this.fb.group({
-        id: item.id,
-        totalPrice: item.totalPrice,
-      })
-    );
-    this.cartForm.setControl('items', this.fb.array(itemsArray));
-  }
-  
-  // get subtotal(): number {
-  //   return this.items.reduce((sum: number, ctrl: FormGroup) =>
-  //     sum + ctrl.value.totalPrice, 0);
-  // }
 
-  get subtotal(): number {
-    return this.items.controls.reduce((sum: number, ctrl: AbstractControl) => {
-      const group = ctrl as FormGroup;
-      return sum + (group.value.totalPrice || 0);
-    }, 0);
-  }
-  get total(): number {
-    return this.subtotal + this.shipping;
-  }
-  
+onDeleteCartItem(index: number): void {
+  const cartItem = this.cartItem.at(index).value;
 
-  removeItem(index: number) {
-    this.items.removeAt(index);
+  const cartItemId = cartItem.id; // ✅ correct cart item ID
+  console.log('Deleting cart item with ID:', cartItemId);
+
+  this.cartService.deleteCartItem(cartItemId).subscribe({
+    next: () => {
+      this.cartItem.removeAt(index); // ✅ removes from form
+    },
+    error: (err) => {
+      console.error('Delete failed:', err);
+    }
+  });
+}
+
+
+
+
+  updateCart(): void {
+    console.log('Updated cart values:', this.cartForm.value);
   }
-
-  updateCart() {
-    // Implement logic to update the cart on the backend
-  }
-
-  checkOut() {
-    // Implement checkout functionality
-  }
-
-  columns = ['remove', 'id', 'totalPrice'];
-
 }

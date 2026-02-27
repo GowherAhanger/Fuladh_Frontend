@@ -1,3 +1,5 @@
+
+
 <mat-toolbar class="navbar">
   <!-- Angular Logo + Fuladh with Gravel Icon -->
   <div class="brand">
@@ -15,18 +17,32 @@
     <a routerLink="/about" routerLinkActive="active">
       <mat-icon>info</mat-icon> About
     </a>
-    <a routerLink="/products" routerLinkActive="active">
-      <mat-icon>storefront</mat-icon> Products
-    </a>
-    
+<a routerLink="/products" routerLinkActive="active">
+  <mat-icon class="products-icon">build</mat-icon>
+  Products
+</a>
 
-    <a routerLink="/contact" routerLinkActive="active">
-      <mat-icon>mail</mat-icon> Contact
+
+
+       <a routerLink="/contact" routerLinkActive="active">
+      <mat-icon class="contact-icon">phone</mat-icon> Contact
+    </a>
+
+    <!-- 🛒 Add to Cart link -->
+    <a routerLink="/Cart" routerLinkActive="active">
+      <mat-icon>shopping_cart</mat-icon> Cart
+    </a>
+
+    <!-- 🔍 Search link inside nav -->
+    <a routerLink="/search" routerLinkActive="active">
+      <mat-icon>search</mat-icon> Search
     </a>
   </nav>
 
-  <!-- Search Icon -->
-  <button mat-icon-button aria-label="Search">
-    <mat-icon>search</mat-icon>
-  </button>
+  <a routerLink="/login" routerLinkActive="active">
+      <div class="icon-circle login-icon">
+        <mat-icon>person</mat-icon> <!-- 👤 Better for Login -->
+      </div>
+      Login
+    </a>
 </mat-toolbar>

@@ -43,10 +43,11 @@ export class LoginComponent {
           console.log('Login successful', res);
           //Save token in local storage
           localStorage.setItem('token', res.token);
+          localStorage.setItem('userId', res.id.toString());
           console.log(res.token);
           debugger;
           //Navigate to register page
-          this.router.navigate(['/home' ],{
+          this.router.navigate(['/products' ],{
             queryParams: {  emailId: credentials.emailId }
           });
         },

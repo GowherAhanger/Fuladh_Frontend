@@ -1,61 +1,129 @@
 .navbar {
-    background-color: #eaf8f9;
-    padding: 0 30px;
-    display: flex;
-    align-items: center;
-    font-family: 'Segoe UI', sans-serif;
-    flex-wrap: wrap;
-    justify-content: space-between; /* Keeps Fuladh on the left and centers nav links */
-  }
-  
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px; /* More space between logo and gravel icon */
-    font-size: 20px;
-    color: #0d1b2a;
-  }
-  
-  .logo-icon {
-    color: #dd0031; /* Angular red */
-  }
-  
-  .gravel-icon {
-    font-size: 30px; /* Adjust size for the gravel icon */
-    color: #0d1b2a; /* Match the text color */
-  }
-  
-  .nav-links {
-    display: flex;
-    gap: 30px; /* Increased space between nav links */
-    align-items: center;
-    justify-content: center; /* Center the nav links */
-    flex-grow: 1; /* Allows nav links to take the remaining space */
-  }
-  
-  .nav-links a {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    text-decoration: none;
-    color: #333;
-    font-weight: 500;
-    font-size: 16px;
-    transition: color 0.3s ease;
-  }
-  
-  .nav-links a:hover,
-  .nav-links a.active {
-    color: #1a9cb0;
-  }
-  
-  button[mat-icon-button] {
-    margin-left: 20px;
-    color: #333;
-    transition: color 0.3s ease;
-  }
-  
-  button[mat-icon-button]:hover {
-    color: #1a9cb0;
-  }
-  
+  background-color: #eaf8f9;
+  padding: 0 30px;
+  display: flex;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  flex-wrap: wrap;
+  justify-content: space-between; /* Keeps Fuladh on the left and nav in center */
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* space between logo and gravel icon */
+  font-size: 20px;
+  color: #0d1b2a;
+}
+
+.logo-icon {
+  color: #dd0031; /* Angular red */
+}
+
+.gravel-icon {
+  font-size: 30px;
+  color: #0d1b2a; /* Match the text color */
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px; /* spacing between nav links */
+  align-items: center;
+  justify-content: center;
+  flex-grow: 1; /* nav links take remaining space */
+}
+
+/* Base style for all links (including Login) */
+.nav-links a,
+.navbar > a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: #333; /* default gray text */
+  font-weight: 500;
+  font-size: 16px;
+  transition: color 0.3s ease;
+}
+
+/* Base style for all icons */
+.nav-links a mat-icon,
+.navbar > a mat-icon {
+  font-size: 22px;
+  color: #333; /* default gray icons */
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+/* Hover + active for all links (except Products, which we handle separately) */
+.nav-links a:hover,
+.nav-links a.active,
+.navbar > a:hover,
+.navbar > a.active {
+  color: #1a9cb0;
+}
+
+.nav-links a:hover mat-icon,
+.nav-links a.active mat-icon,
+.navbar > a:hover mat-icon,
+.navbar > a.active mat-icon {
+  color: #1a9cb0;
+  transform: scale(1.5);
+}
+
+
+
+
+/* Fix for Product icon styling - add this to your CSS file */
+
+/* Increase specificity for Products link */
+.nav-links a[routerLink="/products"] {
+  color: #333 !important; /* Force the same color as other icons */
+}
+
+.nav-links a[routerLink="/products"] mat-icon {
+  color: #333 !important; /* Force the same color as other icons */
+}
+
+/* Hover effect for Products - increased specificity */
+.nav-links a[routerLink="/products"]:hover,
+.nav-links a[routerLink="/products"]:hover mat-icon {
+  color: #1a9cb0 !important; /* teal on hover */
+  transform: scale(1.1);
+  font-weight: bold;
+}
+
+/* Active state for Products - increased specificity */
+.nav-links a[routerLink="/products"].active,
+.nav-links a[routerLink="/products"].active mat-icon {
+  color: #1a9cb0 !important;
+  transform: scale(1.05);
+  font-weight: bold;
+}
+
+/* Override any conflicting rules that might be setting Products to black */
+.nav-links a[routerLink="/products"],
+.nav-links a[routerLink="/products"] mat-icon {
+  color: #333 !important; /* Same gray as other icons */
+}
+
+
+/* 🏠 HOME: black by default (even when active) */
+.nav-links a[routerLink="/home"],
+.nav-links a[routerLink="/home"] mat-icon {
+  color: #000;
+}
+
+/* Don't force teal when Home is active */
+.nav-links a[routerLink="/home"].active,
+.nav-links a[routerLink="/home"].active mat-icon {
+  color: #000;
+  transform: none;
+}
+
+/* Teal only on hover */
+.nav-links a[routerLink="/home"]:hover,
+.nav-links a[routerLink="/home"]:hover mat-icon {
+  color: #1a9cb0;
+  transform: scale(1.1);
+}
+

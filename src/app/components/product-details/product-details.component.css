@@ -1,0 +1,138 @@
+/* .loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  gap: 20px;
+}
+
+.error-container {
+  padding: 2rem;
+  text-align: center;
+  background: #ffeeee;
+  border-radius: 8px;
+  margin: 2rem;
+}
+
+.error-container button {
+  margin-top: 1rem;
+}
+
+mat-card {
+  max-width: 800px;
+  margin: 2rem auto;
+}
+
+mat-card img {
+  height: 400px;
+  object-fit: contain;
+}
+
+mat-card-content {
+  padding: 1rem 2rem;
+}
+
+mat-card-actions {
+  padding: 1rem 2rem;
+  justify-content: flex-end;
+} */
+   
+.product-details-container {
+  display: flex;
+  gap: 2rem;
+  margin: 2rem auto;
+  max-width: 1200px;
+}
+
+.product-image {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.product-image img {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  border-radius: 8px;
+  object-fit: contain;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.buy-now {
+  background-color: #ff9f00;
+  color: white;
+  flex: 1;
+}
+
+.add-to-cart {
+  background-color: #fb641b;
+  color: white;
+  flex: 1;
+}
+
+.product-info {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.product-title {
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+.product-brand {
+  font-size: 1rem;
+  color: #555;
+}
+
+.product-description {
+  font-size: 1rem;
+  color: #333;
+}
+
+.product-price {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #212121;
+}
+
+.product-price .discount {
+  color: green;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.offers h4,
+.delivery h4,
+.product-details-section h4 {
+  margin-top: 1rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.offers ul {
+  list-style-type: disc;
+  margin-left: 1.5rem;
+}
+
+.pincode-input {
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  width: 200px;
+}

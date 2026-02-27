@@ -1,27 +1,59 @@
 .cart-container {
-    display: flex;
-    gap: 20px;
-    padding: 20px;
-    flex-wrap: wrap;
-  }
-  
-  .cart-table {
-    flex: 2;
-    min-width: 600px;
-  }
-  
-  .summary-card {
-    flex: 1;
-    padding: 16px;
-  }
-  
-  .quantity-field {
-    width: 60px;
-  }
-  
-  .cart-buttons {
-    margin-top: 20px;
-    display: flex;
-    gap: 10px;
-  }
-  
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 1000px;
+}
+
+.full-width {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.product-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.product-img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 40px;
+  border: 1px solid #ccc;
+}
+
+.product-name {
+  font-weight: 500;
+  color: #007bba; /* Azure Blue */
+}
+
+.quantity-input {
+  width: 60px;
+  text-align: center;
+}
+
+.cart-actions {
+  display: flex;
+  justify-content: flex-end;
+  /* margin-top: 20px; */
+  display: flex;
+ 
+  gap: 16px;
+  margin-top: 16px;
+}
+.cart-total .total-label {
+  margin-right: 8px;
+}
+
+mat-icon {
+  vertical-align: middle;
+}
+.cart-total {
+  display: flex;
+  justify-content: flex-end;
+  padding: 16px 0;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border-top: 1px solid #ccc;
+}

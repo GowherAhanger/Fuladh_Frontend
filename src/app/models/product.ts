@@ -6,6 +6,7 @@ export class Product {
     categoryId: number | null;
     discription!: string | null;
     imageUrl: string | null;
+  category: any;
   
     constructor(id: number, description: string | null, name: string | null, price: number, categoryId: number | null,imageUrl:string |null) {
       this.id = id;
